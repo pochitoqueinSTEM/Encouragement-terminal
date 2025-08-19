@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌈 Encouragement Terminal 🌈</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: linear-gradient(135deg, #1a0033, #2d1b69, #4b0082, #663399);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated gradient background */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Cyberpunk grid overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ff00ff;
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+            opacity: 0.7;
+            box-shadow: 0 0 10px #ff00ff;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% {
+                transform: translateY(-10px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .terminal {
+            background: rgba(20, 20, 40, 0.9);
+            border: 2px solid #ff00ff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 
+                0 0 30px rgba(255, 0, 255, 0.3),
+                inset 0 0 20px rgba(255, 0, 255, 0.1);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            text-align: center;
+            animation: terminalGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes terminalGlow {
+            0% { box-shadow: 0 0 30px rgba(255, 0, 255, 0.3), inset 0 0 20px rgba(255, 0, 255, 0.1); }
+            100% { box-shadow: 0 0 50px rgba(255, 0, 255, 0.5), inset 0 0 30px rgba(255, 0, 255, 0.2); }
+        }
+
+        .title {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px #ff00ff;
+            animation: textPulse 2s ease-in-out infinite alternate;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes textPulse {
+            0% { text-shadow: 0 0 20px #ff00ff; }
+            100% { text-shadow: 0 0 30px #ff00ff, 0 0 40px #ff00ff; }
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            color: #ff69b4;
+            opacity: 0.9;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .category-btn {
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.2), rgba(0, 255, 255, 0.2));
+            border: 2px solid #ff00ff;
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .category-btn:hover::before {
+            left: 100%;
+        }
+
+        .category-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 0, 255, 0.4);
+            border-color: #00ffff;
+        }
+
+        .category-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .message-display {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            line-height: 1.6;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .message-display.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .message-text {
+            animation: messageAppear 0.8s ease-out;
+        }
+
+        @keyframes messageAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .random-btn {
+            background: linear-gradient(135deg, #ff1493, #ff69b4, #ff00ff);
+            border: none;
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px 10px;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+        }
+
+        .random-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.6);
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 1.1em;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2em;
+            }
+            
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .terminal {
+                padding: 20px;
+            }
+        }
+
+        /* Glitch effect for special messages */
+        .glitch {
+            animation: glitch 0.3s ease-in-out;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="terminal">
+            <h1 class="title">🌈 Encouragement Terminal 🌈</h1>
+            <p class="subtitle">Just for you pookie  💌</p>
+            
+            <div class="category-grid">
+                <button class="category-btn" onclick="showMessage('Motivational')">
+                    Motivational  💪
+                </button>
+                <button class="category-btn" onclick="showMessage('Calming')">
+                    Reassuring 🍵
+                </button>
+                <button class="category-btn" onclick="showMessage('Funny')">
+                    From my heart 💖
+                </button>
+                <button class="category-btn" onclick="showMessage('Random')">
+                    Random 🌻
+                </button>
+            </div>
+
+            <div class="message-display" id="messageDisplay">
+                <div class="message-text">Choose a category to receive your encouragement! 💖</div>
+            </div>
+
+            <button class="random-btn" onclick="showRandomMessage()">
+                🎲 Surprise Me!
+            </button>
+            
+            <div style="margin-top: 20px;">
+                <button class="random-btn" onclick="toggleMusic()" id="musicBtn">
+                    🎵 Start Music
+                </button>
+            </div>
+
+            <div class="footer">
+                Keep shining, my beautiful wife ♡
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script>
+        // Audio setup
+        let isPlaying = false;
+        let synthA, synthB, synthC, filter, reverb;
+
+        async function initAudio() {
+            await Tone.start();
+            
+            // Create synths for relaxing cutecore music
+            synthA = new Tone.Oscillator({
+                frequency: "C4",
+                type: "sine"
+            });
+            
+            synthB = new Tone.Oscillator({
+                frequency: "E4",
+                type: "triangle"
+            });
+            
+            synthC = new Tone.Oscillator({
+                frequency: "G4",
+                type: "sine"
+            });
+            
+            // Gentle effects for cute, relaxing sound
+            filter = new Tone.Filter({
+                frequency: 2000,
+                type: "lowpass"
+            });
+            
+            reverb = new Tone.Reverb({
+                decay: 4,
+                wet: 0.5
+            });
+            
+            // Connect audio chain
+            synthA.chain(filter, reverb, Tone.Destination);
+            synthB.chain(filter, reverb, Tone.Destination);
+            synthC.chain(filter, reverb, Tone.Destination);
+            
+            // Set gentle volumes for relaxing music
+            synthA.volume.value = -25;
+            synthB.volume.value = -28;
+            synthC.volume.value = -30;
+        }
+
+        function startMusic() {
+            if (!isPlaying) {
+                synthA.start();
+                synthB.start();
+                synthC.start();
+                isPlaying = true;
+                
+                // Create evolving ambient patterns
+                createAmbientPattern();
+            }
+        }
+
+        function stopMusic() {
+            if (isPlaying) {
+                synthA.stop();
+                synthB.stop();
+                synthC.stop();
+                isPlaying = false;
+            }
+        }
+
+        function createAmbientPattern() {
+            // Gentle, cute chord progressions
+            const cuteChords = [
+                ["C4", "E4", "G4"],  // C major
+                ["F4", "A4", "C5"],  // F major  
+                ["G4", "B4", "D5"],  // G major
+                ["A4", "C5", "E5"],  // A minor
+                ["D4", "F#4", "A4"], // D major
+                ["E4", "G#4", "B4"]  // E major
+            ];
+            
+            let currentChord = 0;
+            
+            // Slow, relaxing chord changes
+            Tone.Transport.scheduleRepeat((time) => {
+                if (isPlaying) {
+                    const chord = cuteChords[currentChord % cuteChords.length];
+                    synthA.frequency.setValueAtTime(chord[0], time);
+                    synthB.frequency.setValueAtTime(chord[1], time);
+                    synthC.frequency.setValueAtTime(chord[2], time);
+                    currentChord++;
+                }
+            }, "2m"); // Very slow chord changes for relaxing effect
+            
+            // Gentle melody on top
+            const melodyNotes = ["C5", "D5", "E5", "F5", "G5", "A5", "B5", "C6"];
+            Tone.Transport.scheduleRepeat((time) => {
+                if (isPlaying && Math.random() > 0.6) {
+                    const note = melodyNotes[Math.floor(Math.random() * melodyNotes.length)];
+                    // Create a gentle melody synth
+                    const melodySynth = new Tone.Oscillator({
+                        frequency: note,
+                        type: "sine"
+                    }).chain(filter, reverb, Tone.Destination);
+                    melodySynth.volume.value = -35;
+                    melodySynth.start(time);
+                    melodySynth.stop(time + 1);
+                }
+            }, "1n");
+            
+            // Very gentle filter movement for dreamy effect
+            Tone.Transport.scheduleRepeat((time) => {
+                if (isPlaying) {
+                    filter.frequency.rampTo(Math.random() * 500 + 1500, 8);
+                }
+            }, "4m");
+            
+            Tone.Transport.start();
+        }
+
+        // Message bank organized by category
+        const messages = {
+            "Motivational": [
+                "You are capable of amazing things 💪",
+                "You are the smartest girl i know, never forget that <3",
+                "Keep going, you're closer than you think 🌟",
+                "Your effort matters. You're doing great 🎓",
+                "You are enough 💖",
+                "Shine on 🌞",
+                "Keep blooming 🌻",
+                "You’re doing amazing 😌",
+                "One step at a time 🚶‍♀️🚶‍♂️",
+                "You’re a masterpiece in progress 🎨 Every brushstroke matters.",
+                "Your dreams are stars 🌠 Connect them and watch constellations form.",
+                "Let your heart bloom 🌸 even in the toughest soil.",
+                "Your light is needed in this world 🌟 Don’t dim it.",
+                "Mistakes are proof you’re trying 💡 Keep learning!",
+                "You’re not alone 🤗 You’ve got a whole universe cheering for you 🌌",
+                "You’re stronger than yesterday 💥 Keep growing!",
+                "Your kindness is a ripple 🌊 It changes everything.",
+                "Believe in your magic 🪄 The world needs your spark!",
+                "You are braver than you believe, stronger than you seem, and smarter than you think. (‿)",
+                "Every step you take, no matter how small, is progress. Keep going! (•̀ᴗ•́)و ̑̑",
+                "You’ve got this. Not because it’s easy, but because you’re capable. (ง •̀_•́)ง",
+                "Your kindness is your superpower—never underestimate its impact. (づ｡◕‿‿◕｡)づ",
+                "Mistakes mean you’re trying. Growth lives in the effort. (✿◠‿◠)",
+                "You’re not alone. You’re surrounded by invisible cheerleaders rooting for you. ＼(＾▽＾)／",
+                "The world needs your light. Don’t dim it for anyone. ☆彡",
+                "You’re writing a story only you can tell. Make it bold, make it beautiful. (＾▽＾)",
+                "Why lie, when you can fly :P",
+                "You’re the quiet strength that holds everything together 💫",
+                "Your compassion is a language the world needs to learn 🌍💖",
+                "You’re the spark that turns ideas into impact 🔥💡",
+                "You’re a gentle force of change—steady, kind, unstoppable 🌱⚡",
+                "You’re the kind of brilliance that doesn’t need to shout 🌟",
+                "You’re a safe harbor in someone’s storm ⛵💙",
+                "You’re the reason I smiled today 😊🌈",
+                "You’re a builder of bridges, not walls 🌉🤝",
+                "You’re the kind of light that heals, not just shines 🕯️💛",
+                "You’re the heartbeat of hope in a noisy world 💓🔊",
+                "You’re the warmth in a cold algorithm 🔢🔥",
+                "You’re the kind of person who turns data into empathy 📊💞",
+                "You’re the whisper of encouragement someone needed to hear 🍃🎧",
+                "You’re the gentle reminder that progress is personal 🐢🌸",
+                "You’re the kind of soul that makes technology feel human 🤖❤️",
+                "You’re the echo of kindness in a world that forgets to listen 🔊💗",
+                "You’re the quiet revolution wrapped in empathy and code 💻🌺",
+                "You’re the kind of energy that turns setbacks into setups ⚙️🚀",
+                "You’re the reason someone believes in themselves again 🌠💬",
+                "You’re the kind of presence that makes people feel safe and seen 🫂✨",  
+                "Yes i mostly got them from pinterest",
+                "You always will suceed and win your battles"
+
+            ],
+            "Calming": [
+                "Take a deep breath. You can do it 🌬️",
+                "Peace begins with a pause 🧘",
+                "Murdering annoying people is okay ദ്ദി( •̀ ᴗ - ˵ )",
+                "Let go of what you can't control 🌊",
+                "You’re the quiet strength that holds everything together 💫",
+                "Your compassion is a language the world needs to learn 🌍💖",
+                "You’re the spark that turns ideas into impact 🔥💡",
+                "You’re a gentle force of change—steady, kind, unstoppable 🌱⚡",
+                "You’re the kind of brilliance that doesn’t need to shout 🌟",
+                "You’re a safe harbor in someone’s storm ⛵💙",
+                "You’re the reason someone smiled today 😊🌈",
+                "You’re a builder of bridges, not walls 🌉🤝",
+                "You’re the kind of light that heals, not just shines 🕯️💛",
+                "You’re the heartbeat of hope in a noisy world 💓🔊",
+                "You’re the warmth in a cold algorithm 🔢🔥",
+                "You’re the kind of person who turns data into empathy 📊💞",
+                "You’re the whisper of encouragement someone needed to hear 🍃🎧",
+                "You’re the gentle reminder that progress is personal 🐢🌸",
+                "You’re the kind of soul that makes technology feel human 🤖❤️",
+                "You’re the echo of kindness in a world that forgets to listen 🔊💗",
+                "You’re the quiet revolution wrapped in empathy and code 💻🌺",
+                "You’re the kind of energy that turns setbacks into setups ⚙️🚀",
+                "You’re the reason someone believes in themselves again 🌠💬",
+                "You’re the kind of presence that makes people feel safe and seen 🫂✨", "Stillness holds its own kind of wisdom 🌿",
+                "Peace flows where attention gently rests 🌊",
+                "The sky doesn’t rush to change—it simply shifts ☁️",
+                "Gentle moments restore more than we realize 🍃",
+                "Calm is not the absence of noise, but the presence of balance 🎧⚖️",
+                "Even the moon takes time to glow fully 🌙",
+                "Softness is strength in disguise 🌸",
+                "Let the quiet wrap around you like a warm blanket 🛌",
+                "A single breath can reset the whole rhythm 🌬️",
+                "Rain doesn’t ask permission to fall—it simply nourishes 🌧️",
+                "Still waters reflect the clearest truths 🪞",
+                "The world keeps turning, even when we pause 🌍",
+                "Gentle winds carry the heaviest thoughts away 🍂",
+                "A moment of silence can be the loudest act of care 🤍",
+                "The stars don’t compete—they simply shine ✨",
+                "Rest is not a retreat—it’s a return to self 🛏️",
+                "Even shadows prove there’s light nearby 🌤️",
+                "The heart finds rhythm in quiet spaces 💓",
+                "Time softens what once felt sharp ⏳",
+                "Balance begins with a single step toward stillness 🚶‍♂️"
+            ],
+            "Funny": [
+                "You unfortunately, are the owner of my heart. Please take care of it",
+                "You are like coffee for me, i think you are bitter but i need you to make my day better ☕",
+                "You're so bright, you make the sun squint 😎",
+                "You are my lebron james ⸜(｡˃ ᵕ ˂ )⸝♡",
+                "Are your eyes maps? because im lost in them",
+                "I am not a photographer but I can picture us together ;)",
+                "You are the type of girl worth learning a whole new coding language 💾",
+                "Always remember an idiot spent almost 36 hours making a gift for you, don’t settle for less 💻",
+                "You are more refreshing than water with lemon and a cucumber slice 🥒",
+                "Marrying you would be my greatest pleasure 💒",
+                "You remind me of cats, and I love cats 🐈",
+                "You are the nicest evil person I know 🫀", 
+                "I’m glad I met someone as cruel and cold as you 🧊",
+                "You are the only person that can mistreat me 🥊",
+                "You are sweeter than you think 🍰",
+                "You are the loveliest entity I have met 💘",
+                "I think we might be meant to be 🪡🧵",
+                "I think I’ll miss you forever ♾️",
+                "Even if we part ways, I’ll always be thankful to have met you",
+                "I used to pray for someone like you, I think god finally answered ✝️",
+                "You are the warmth in a cold night ❄️",
+                "Being with you feels nice 👍",
+                "You are comforting 🛌",
+                "I love you a lot <3",
+                "I hope one day I can call you my home 🏡",
+                "You are the Moondae to my Sejin 🐶🧸",
+                "You are really mean and I love mean girls 🤙",
+                "I’m always here for whatever you need ❤️‍🩹",
+                "You remind me that god exists 🛐",
+                "Idk when you will read this message, but I probably wish you were here",
+                "I think about you a lot for the best of the worse",
+                "I’ll always be on your ride 🚙",
+                "You are my sunshine, my only sunshine ☀️",
+                "The moon wishes it was as pretty as you 🌖",
+                "The moonlight reminds me of you 🌙",
+                "The countless days I’ve been without you make me realize I always needed you",
+                "I would never travel to the past because you wouldn’t be there ⏰",
+                "I want to believe in you 🙏",
+                "No matter what I will always let you back in 🫂",
+                "Don’t realize too late that I’ll always love you 💘",
+                "You got more poison than sugar, I still would get intoxicated and not care",
+                "I get happy just from hearing your name 🥳",  
+                "Tell me what you want me to be and I’ll become that 📝",
+                "I wouldn’t get scared even if you show me the scariest parts of your mind 🎃",
+                "I want to be with you",
+                "I really hope we get married one day 💍",  
+                "I miss you on the train, I miss you the morning",  
+                "I would not mind if you didn’t shower I would still love you 🛁",
+                "I like you a lot",
+                "If you ever feel like I’m too much just tell me",
+                "Don’t push me away, I love you anyways",
+                "There is just something about you that will always make my heart surrender",
+                "When I don’t know what to think about I think about you",
+                "There are many songs that remind me of you. You guess which ones 🎵",
+                "I hope one day we can go karaoke together, I just want to hear you sing 🎤",
+                "Do you think I have forgotten about you? 📜🖋️",
+                "I hope one day you become my home",
+                "You make my heart become tender 🪶",
+                "Thank you for being the victim of my shallow emotions",
+                "lets flip a coin heads you’re mine tails I’m yours 🪙",
+                "If I can be with you in my dreams I would sleep forever 💤",
+                "I like how mean you are",
+                "Anda pandai",
+                "Aku cinta kamu",  
+                "Aku menghormati kamu",
+                "Anda matahariku",
+                "Anda bulanku",
+                "Makasih ya for everything",
+                "Kamu cantik <3",
+                "I hope you are happy",  
+                "I can’t escape you",  
+                "You are like a bolt of lightning hitting me straight on my nervous system",  
+                "You are wiser than 1000 men in a room",  
+                "I would never get tired of you",  
+                "With your presence you color my life",  
+                "I admire you deeply",  
+                "You are the owner of my dreams",  
+                "I like how you are always trying",  
+                "You are my everything and my anything",  
+                "You make me feel things I’m not used to but I don’t mind",  
+                "I could lay next to you forever",  
+                "I would choose you over anything",  
+                "I feel like if you asked me to I could change",  
+                "Thoughts wander, but somehow always circle back to you 🌙",  
+                "Silence feels less empty when it’s filled with your memory 🌸",  
+                "Even on the busiest days, your name feels like a pause button ⏸️",  
+                "When the world feels too loud, the idea of you is quiet and kind 🎧",  
+                "Some people are passing thoughts—others, like you, settle in like poetry 📖",  
+                "If my mind were a bookshelf, your presence would be the dog-eared page I always return to 📚",
+                "Not every thought needs solving—some just need to be about you 💭", 
+                "You feel like the kind of peace people spend lifetimes searching for 🌌",  
+                "There’s a quiet beauty in you that doesn’t need to be loud to be unforgettable 🌷",  
+                "You make people believe in softness again, just by being yourself 🫶",  
+                "Even if the seasons change, the warmth you gave will always stay with me 🍂",  
+                "You’re the kind of person who turns goodbyes into gentle echoes, not endings 🌙",  
+                "There’s a depth in your kindness that feels like home to wandering hearts 🏞️",  
+                "You leave behind a feeling, not just a memory—and it lingers like a favorite song 🎧",  
+                "Even if we drift apart, I’ll carry your light like a lantern through the dark 🕯️",  
+                "You make vulnerability feel like a strength, not a weakness 💗",  
+                "There’s something about you that makes time feel like it’s pausing to admire 🕰️",  
+                "You’re the kind of soul that makes people believe they were lucky to cross paths 🍀",  
+                "Even in the quiet moments, your presence hums like a lullaby 🌠",  
+                "You bring comfort in ways words can’t quite explain—like a hug without arms 🤍",  
+                "There’s a softness in your gaze that feels like it’s seen every version of me and stayed anyway 👁️",  
+                "Even if our stories take different turns, yours will always be one I reread with a smile 📖",  
+                "I hope we can cook together one day",  
+                "I want to share meals with you",  
+                "I wish I could hear you snore.",  
+                "I’d make you tea without asking.",  
+                "I want to know your tired sighs.",  
+                "I’d fold and wash your clothes",  
+                "I want to watch you choose the food on a supermarket aisle",  
+                "I’d learn your footsteps by heart.",  
+                "I want to hear you laugh through afar.",  
+                "I’d sit beside you while you scroll.",  
+                "I want to know your sleepy voice.",  
+                "I’d save you the last bite, always.",  
+                "I hope you feel loved"
+
+            ],
+            "Random": [
+                "You've got this 💖",
+                "You belong here ✨",
+                "Every step forward counts 🐾",
+                "Ily pookie never give up (ㅅ´ ˘ `)",
+                "You are swan your enemies are frog ꧁𝔂𝓪𝓼𝓼 𝓺𝓾𝓮𝓮𝓷꧂",
+                "You are loved and supported 💛",
+                "Cale and Moondae would like you",
+                "Soleum would think you are a nice coworker",
+                "Park Minseong would love you",
+                "You are better than Thai tea",
+                "You are the Capucina bailarina to my tung tung sahur",
+                "You are the best omega ever",
+                "You are basically copper and tellurium combined",
+                "Iodine, lutelium, vanadium, uranium",
+                "y= 1/x, x^2 + y^2 =9, y+(-2x), x=3(sin y)",
+                "Wo ai ni",
+                "01110100 01100101 00100000 01100001 01101101 01101111",
+                "I fw you bro",
+                "I would peel oranges for you",
+                "Im goint to tickle your toes",
+                "Put your phone number in my iphone 16 pro max",
+                "I opposite of dislike you",
+                "You are my paratise",
+                "Are you a semicolon? Because you complete my statements.",
+                "You must be a p-value, because I’m statistically significant when you're around.",
+                "You must be entropy, because you make my heart feel chaotic.",
+                "Are you a plot twist? Because I didn’t see you coming, but now I’m hooked.",
+                "Seo, live with love",
+                "You are my paratise",
+                "My god, my universe", 
+                "Are you a carbon sample? Because I feel a strong bond forming.",
+                "You must be the square root of -1, because you can’t be real.",
+                "Are you a derivative? Because you make my heart rate change instantly.",
+                "You must be a black hole—because I’m irresistibly drawn to you.",
+                "Are you Wi-Fi? Because I’m feeling a strong connection.",
+                "You must be a coding bug, because you’ve got me debugging my feelings.",
+                "Are you a mitochondrion? Because you’re the powerhouse of my heart.",
+                "You must be a resistor, because you’re making it hard to control my current emotions.",
+                "Are you a telescope? Because you help me see the beauty in the universe.",
+                "You must be a math problem—complex, beautiful, and totally worth solving.",
+                "Ily pookie you are cool af"
+            ]
+        };
+
+        function showMessage(category) {
+            const messageDisplay = document.getElementById('messageDisplay');
+            const categoryMessages = messages[category];
+            const randomMessage = categoryMessages[Math.floor(Math.random() * categoryMessages.length)];
+            
+            // Add glitch effect for certain messages
+            if (randomMessage.includes('Murdering') || randomMessage.includes('enemies are frog')) {
+                messageDisplay.classList.add('glitch');
+                setTimeout(() => messageDisplay.classList.remove('glitch'), 300);
+            }
+            
+            messageDisplay.innerHTML = `<div class="message-text">${randomMessage}</div>`;
+            messageDisplay.classList.add('show');
+            
+            // Add some visual feedback
+            createSparkles();
+            
+            // Play a little musical flourish
+            if (isPlaying) {
+                playMessageSound();
+            }
+        }
+
+        function showRandomMessage() {
+            const allCategories = Object.keys(messages);
+            const randomCategory = allCategories[Math.floor(Math.random() * allCategories.length)];
+            showMessage(randomCategory);
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('musicBtn');
+            if (!isPlaying) {
+                if (!synthA) {
+                    initAudio().then(() => {
+                        startMusic();
+                        btn.textContent = '🎵 Start Music';
+                    });
+                } else {
+                    startMusic();
+                    btn.textContent = '🎵 Start Music';
+                }
+            } else {
+                stopMusic();
+                btn.textContent = '🎵 Start Music';
+            }
+        }
+
+        function playMessageSound() {
+            if (isPlaying && synthC) {
+                // Cute little bell-like sounds for messages
+                const cuteNotes = ["C6", "E6", "G6"];
+                cuteNotes.forEach((note, index) => {
+                    setTimeout(() => {
+                        const bellSynth = new Tone.Oscillator({
+                            frequency: note,
+                            type: "sine"
+                        }).chain(reverb, Tone.Destination);
+                        bellSynth.volume.value = -30;
+                        bellSynth.start();
+                        bellSynth.stop("+0.5");
+                    }, index * 150);
+                });
+            }
+        }
+
+        function createSparkles() {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.innerHTML = '✨';
+                    sparkle.style.position = 'absolute';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.fontSize = Math.random() * 20 + 10 + 'px';
+                    sparkle.style.animation = 'sparkleFloat 2s ease-out forwards';
+                    sparkle.style.pointerEvents = 'none';
+                    sparkle.style.zIndex = '100';
+                    
+                    document.body.appendChild(sparkle);
+                    
+                    setTimeout(() => {
+                        sparkle.remove();
+                    }, 2000);
+                }, i * 100);
+            }
+        }
+
+        // Create floating particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 6 + 's';
+            particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 6000);
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 500);
+
+        // Add sparkle animation CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes sparkleFloat {
+                0% {
+                    opacity: 0;
+                    transform: translateY(0) scale(0);
+                }
+                50% {
+                    opacity: 1;
+                    transform: translateY(-20px) scale(1);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translateY(-40px) scale(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
